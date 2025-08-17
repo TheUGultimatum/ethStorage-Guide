@@ -1,40 +1,42 @@
-# ethStorage-Guide
+# ⚡ EthStorage V1 Trusted Setup Ceremony – Quick Guide
 
-# EthStorage V1 Trusted Setup Ceremony Guide
+* Detailed guide to contribute to the ceremony which is conducted for our Groth16 zk-SNARK circuits
+* ETHstorage is L2 that lets you store data and use it for games, socials, AI. It makes sure no one can fake data or pretend to store
+* This ceremony is about making sure ETHstorage stays secure and decentralized
 
-This guide will help you participate in the **EthStorage V1 Trusted Setup Ceremony** 
-
----
-
-## 📌 Requirements
-- Ubuntu 22.04 VPS (2 vCPU, 4GB RAM, 30GB+ SSD recommended)
-- Basic SSH access
-- GitHub account (for authentication)
-  - Account age: ≥ 1 month  
-  - At least 1 public repository  
-  - Follow ≥ 5 accounts & have ≥ 1 follower  
-  - Allow tool to read/write GitHub Gists
+### Ceremony will last from August 13 to 22
 
 ---
 
-## 🛠 Step-by-Step Setup
+## Requirements :
+- Local PC Ubuntu 22.04
+- or VPS : 2 vCPU, 4GB RAM, 30GB+ SSD recommended
 
-### 1️⃣ Update & Install Dependencies
+  * GitHub account : for authentication
+  * Github account age: ≥ 1 month  
+  * At least 1 public repository  
+  * Followings ≥ 5 accounts and atleast 1 or more followers
+
+**Purchase a vps from [Xorek](https://xorek.cloud/en)**
+**.Direct link to buy same specfication as mentioned [link](https://my.xorek.cloud/billmgr?startform=v2.vds.order.param)**
+  * this will save you from keeping your pc on continuously
+
+## Follow The Guide :
+
+### Update & Install Dependencies
 ```
-apt update && apt upgrade -y
-apt install -y curl git build-essential
-
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y curl git build-essential
 ```
 
-### 2️⃣ Install Node.js v18 & npm v9.2
+### Install Node.js
+```
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+sudo npm install -g npm@9.2
 ```
 
-curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
-apt install -y nodejs
-npm install -g npm@9.2
-```
-
-### 3️⃣ Check Versions
+### Check Versions
 
 
 ```
@@ -42,71 +44,98 @@ node -v
 npm -v
 ```
 
-### 4️⃣ Create Temporary Directory
+### Create Temporary Directory
 
 ```
 mkdir ~/trusted-setup-tmp && cd ~/trusted-setup-tmp
 
 ```
-### 5️⃣ Install Phase2 CLI
+### Install Phase2 CLI
 
 ```
-npm install -g @p0tion/phase2cli
+sudo npm install -g @p0tion/phase2cli
 ```
 
-### 6️⃣ Verify CLI Installation
+### Verify CLI Installation
 
 
 ```
 phase2cli --version
 ```
 
-### 7️⃣ Authenticate with GitHub
+### Authenticate with GitHub
 
 ```
 phase2cli auth
 ```
 
-* Follow the browser link shown in the terminal
-* Login to GitHub & authorize **p0tion** to access Gists
-* Return to terminal
+* Visit **[https://github.com/login/device](https://github.com/login/device)**
+* Enter the code from your terminal
+* Click **Authorize ethstorage**
+* Allow **Read & Write access to GitHub Gists** in permissions
 
-### 8️⃣ Contribute to the Ceremony
+### 7) Start a `screen` session
 
-```
+```bash
 screen -S ceremony
 ```
 
-```
+### 8) Join the ceremony
+
+```bash
 phase2cli contribute -c ethstorage-v1-trusted-setup-ceremony
 ```
 
+* Press **Enter** for random input, or type your own characters.
+
 ---
 
-## 🧹 Cleanup After Contribution
+## 🧹 Cleanup & Logout
 
-```
+When done, it’s recommended to clean up for security:
+
+```bash
 phase2cli clean
 phase2cli logout
-cd ~ && rm -rf ~/trusted-setup-tmp
+rm -rf ~/ceremonyeth
 ```
 
 ---
 
-### 🖥 Screen Session Controls
-- Detach: CTRL + A, then D  
-- Reattach: `screen -r ceremony`
+🖥 Screen Commands
 
-## 💡 Pro Tips
+| Action         | Command                       |
+| -------------- | ------------------------------|
+| Detach         | `Ctrl + A + D`                |
+| Resume         | `screen -r ceremony`          |
+| Delete screen  | `screen -XS ceremony quit`    |
+| List sessions  | `screen -ls`                  |
 
- **Destroy VPS after participation for maximum security**
+---
+
+## 🛠 Troubleshooting
+
+**npm update error (`EBADENGINE`)**
+You’re on Node 18 — stick to `npm@10`:
+
+```bash
+npm install -g npm@10
+```
+
+**Lost connection?**
+Just re-run:
+
+```bash
+phase2cli contribute -c ethstorage-v1-trusted-setup-ceremony
+```
+
+It will resume from where you left off.
+
 
 ---
 
-## ✅ Final Step
-- Once all commands are run, wait for your queue.  
-- When your turn comes, the tool will process your contribution.  
-- Done! 🎉 You have successfully contributed to the EthStorage V1 Trusted Setup Ceremony.
+🎉 **You’ve successfully contributed to EthStorage’s decentralization!**
 
 ---
-🟢 That’s it!
+
+Follow : https://x.com/Usmaangani252 for more tech contents.
